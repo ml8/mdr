@@ -12,6 +12,12 @@ For PDFs you need `pandoc` and `pdflatex`.
 # serve a markdown file with live reload 
 mdr README.md
 
+# serve a directory of markdown files (serves index.md/README.md, or a
+# generated index of the .md files if neither exists). Non-markdown files
+# (images, PDFs, etc.) are served as-is, so they can be linked from the
+# markdown.
+mdr my-docs/
+
 # custom port (default 8080)
 mdr -port 9090 README.md
 
