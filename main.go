@@ -483,9 +483,10 @@ func isMarkdown(name string) bool {
 // resolve maps a request path to a filesystem path under rootDir, reporting
 // false if the path escapes the served directory.
 func resolve(urlPath string) (string, bool) {
-	full := filepath.Join(rootDir, filepath.FromSlash(path.Clean("/"+urlPath)))
 	root := filepath.Clean(rootDir)
-	if full != root && !strings.HasPrefix(full, root+string(filepath.Separator)) {
+	full := filepath.Join(root, filepath.FromSlash(path.Clean("/"+urlPath)))
+	rel, err := filepath.Rel(root, full)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
 		return "", false
 	}
 	return full, true
